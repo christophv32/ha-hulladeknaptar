@@ -1,0 +1,6 @@
+{
+  "name": "Hulladéknaptár",
+  "country": ["HU"],
+  "homeassistant": "2025.4.0",
+  "render_readme": true
+}
