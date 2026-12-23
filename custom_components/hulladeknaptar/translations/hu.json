@@ -1,0 +1,305 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Honnan jöjjön a naptár?",
+        "menu_options": {
+          "online": "Kiválasztom a településemet",
+          "pdf": "Nincs a listán: PDF-ből olvasom be",
+          "kezi": "Kézzel adom meg a napokat"
+        }
+      },
+      "utca": {
+        "title": "{hol}",
+        "description": "Itt utcánként más napokon visznek. Kezdd el beírni az utcád nevét.",
+        "data": {
+          "utca": "Utca"
+        }
+      },
+      "korzet": {
+        "title": "{hol}",
+        "description": "Az utca több körzethez tartozik. Ha nem tudod, melyik a tiéd, a szolgáltató megmondja: 06 1 776 7777.",
+        "data": {
+          "korzet": "Körzet"
+        }
+      },
+      "pdf": {
+        "title": "Naptár PDF-ből",
+        "description": "Töltsd le a szolgáltatód oldaláról a településed hulladéknaptárát, és add meg itt. A sok utcát felsoroló naptárakat nem tudja beolvasni.",
+        "data": {
+          "nev": "Település (ez lesz a neve)",
+          "fajl": "PDF"
+        }
+      },
+      "pdf_ellenorzes": {
+        "title": "Jól olvastam be?",
+        "description": "A {ev}. évi naptárból ezt olvastam ki:\n\n{lista}\n\n**Hasonlítsd össze a PDF-fel.** Ha valami hibás, zárd be ezt az ablakot, és vedd fel a napokat kézzel. Ami hiányzik, azt utólag is hozzáadhatod a beállításoknál."
+      },
+      "kezi": {
+        "title": "Kézi naptár",
+        "data": {
+          "nev": "Név"
+        },
+        "data_description": {
+          "nev": "Például a település vagy a nyaraló neve."
+        }
+      },
+      "szabaly": {
+        "title": "Mikor viszik?",
+        "data": {
+          "tipus": "Mit visznek?",
+          "elso": "Egy nap, amikor viszik",
+          "gyakorisag": "Milyen gyakran?",
+          "utolso": "Eddig tart (nem kötelező)",
+          "meg_egy": "Felveszek még egyet"
+        },
+        "data_description": {
+          "elso": "Az első, vagy bármelyik szállítási nap. Ebből számolja ki a többit.",
+          "utolso": "Például a zöldhulladéknál november vége."
+        },
+        "description": "Ha hetente kétszer viszik, vedd fel kétszer, a két külön nappal. Eddig felvéve: {darab}"
+      },
+      "emlekezteto": {
+        "title": "Emlékeztető",
+        "description": "Előző este szól, hogy másnap mit visznek. Ha üresen hagyod a listát, nem küld üzenetet, de saját automatizmust ekkor is készíthetsz.",
+        "data": {
+          "emlekezteto_ido": "Mikor szóljon előző nap?",
+          "emlekezteto_kinek": "Kinek szóljon?"
+        },
+        "data_description": {
+          "emlekezteto_kinek": "Telefonnál a mobile_app kezdetűt válaszd. Az értesítésen lesz egy „Kitettem” gomb is."
+        }
+      },
+      "online": {
+        "title": "Hol laksz?",
+        "description": "{darab} település közül választhatsz. Kezdd el beírni a nevét.",
+        "data": {
+          "telepules": "Település"
+        }
+      },
+      "kerulet": {
+        "title": "{hol}",
+        "data": {
+          "kerulet": "Kerület és irányítószám"
+        }
+      },
+      "hazszam": {
+        "title": "{hol}",
+        "data": {
+          "hazszam": "Házszám"
+        }
+      },
+      "ellenorzes": {
+        "title": "Jól olvastam be?",
+        "description": "A {ev}. évi naptárból ezt olvastam ki:\n\n{lista}\n\n**[Hasonlítsd össze az eredetivel]({link}).** Ha valami hibás, zárd be ezt az ablakot, és vedd fel a napokat kézzel. Ami hiányzik, azt utólag is hozzáadhatod a beállításoknál."
+      },
+      "utcankent": {
+        "title": "{telepules}: utcánként más a naptár",
+        "description": "Ezt a naptárat nem tudom magától beolvasni, valószínűleg utcánként vagy körzetenként más napokon visznek. [Itt az eredeti]({link}), ebből kézzel fel tudod venni a napjaidat.",
+        "menu_options": {
+          "pdf": "PDF-ből olvasom be",
+          "kezi": "Kézzel adom meg a napokat",
+          "online": "Másik települést választok"
+        }
+      },
+      "nincs_naptar": {
+        "title": "{telepules}: most nincs fent naptár",
+        "description": "A szolgáltató oldalán most nem találtam naptárt ehhez a településhez. [Itt nézheted meg]({link}).",
+        "menu_options": {
+          "pdf": "PDF-ből olvasom be",
+          "kezi": "Kézzel adom meg a napokat",
+          "online": "Másik települést választok"
+        }
+      },
+      "nem_elerheto": {
+        "title": "A szolgáltató oldala nem érhető el",
+        "description": "Próbáld újra később, vagy válassz mást. [A szolgáltató oldala]({link})",
+        "menu_options": {
+          "pdf": "PDF-ből olvasom be",
+          "kezi": "Kézzel adom meg a napokat",
+          "online": "Másik települést választok"
+        }
+      }
+    },
+    "error": {
+      "nem_naptar": "Ebből a fájlból nem tudtam kiolvasni a napokat. Vedd fel őket kézzel, és ha teheted, küldd el a PDF linkjét egy hibajegyben.",
+      "nincs_a_listan": "Ilyen nincs a listában. Kezdd el beírni, és válassz a felajánlottak közül."
+    },
+    "abort": {
+      "already_configured": "Ez a cím már fel van véve."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások",
+        "menu_options": {
+          "pdf": "Új évi naptár beolvasása PDF-ből",
+          "emlekezteto": "Emlékeztető",
+          "szabaly": "Szállítási nap hozzáadása",
+          "athelyezes": "Nap áthelyezése (ünnep miatt)",
+          "torles": "Felvett napok törlése"
+        }
+      },
+      "emlekezteto": {
+        "title": "Emlékeztető",
+        "description": "Előző este szól, hogy másnap mit visznek. Ha üresen hagyod a listát, nem küld üzenetet, de saját automatizmust ekkor is készíthetsz.",
+        "data": {
+          "emlekezteto_ido": "Mikor szóljon előző nap?",
+          "emlekezteto_kinek": "Kinek szóljon?"
+        },
+        "data_description": {
+          "emlekezteto_kinek": "Telefonnál a mobile_app kezdetűt válaszd. Az értesítésen lesz egy „Kitettem” gomb is."
+        }
+      },
+      "szabaly": {
+        "title": "Mikor viszik?",
+        "data": {
+          "tipus": "Mit visznek?",
+          "elso": "Egy nap, amikor viszik",
+          "gyakorisag": "Milyen gyakran?",
+          "utolso": "Eddig tart (nem kötelező)"
+        },
+        "data_description": {
+          "elso": "Az első, vagy bármelyik szállítási nap. Ebből számolja ki a többit.",
+          "utolso": "Például a zöldhulladéknál november vége."
+        },
+        "description": "Hozzáadódik a meglévő napokhoz. Lomtalanításhoz válaszd az „egyszer” lehetőséget."
+      },
+      "pdf": {
+        "title": "Új évi naptár",
+        "description": "Töltsd le a szolgáltatód oldaláról a településed hulladéknaptárát, és add meg itt. A sok utcát felsoroló naptárakat nem tudja beolvasni.",
+        "data": {
+          "fajl": "PDF"
+        }
+      },
+      "pdf_ellenorzes": {
+        "title": "Jól olvastam be?",
+        "description": "A {ev}. évi naptárból ezt olvastam ki:\n\n{lista}\n\n**Hasonlítsd össze a PDF-fel.** Ha valami hibás, zárd be ezt az ablakot, és vedd fel a napokat kézzel. Ami hiányzik, azt utólag is hozzáadhatod a beállításoknál."
+      },
+      "athelyezes": {
+        "title": "Nap áthelyezése",
+        "description": "Ha az új napot üresen hagyod, aznap nem visznek semmit.",
+        "data": {
+          "regi": "Eredeti nap",
+          "uj": "Új nap"
+        }
+      },
+      "torles": {
+        "title": "Felvett napok törlése",
+        "data": {
+          "torlendo": "Mit töröljek?"
+        }
+      }
+    },
+    "error": {
+      "nem_naptar": "Ebből a fájlból nem tudtam kiolvasni a napokat. Vedd fel őket kézzel, és ha teheted, küldd el a PDF linkjét egy hibajegyben."
+    }
+  },
+  "selector": {
+    "tipus": {
+      "options": {
+        "vegyes": "Vegyes (kommunális)",
+        "szelektiv": "Szelektív",
+        "zold": "Zöldhulladék",
+        "fenyofa": "Fenyőfa",
+        "papir": "Papír",
+        "muanyag": "Műanyag",
+        "uveg": "Üveg",
+        "konyhai": "Konyhai hulladék",
+        "lom": "Lomtalanítás",
+        "bio": "Biohulladék"
+      }
+    },
+    "gyakorisag": {
+      "options": {
+        "heti": "Hetente",
+        "ketheti": "Kéthetente",
+        "haromheti": "Háromhetente",
+        "negyheti": "Négyhetente",
+        "egyszer": "Egyszer"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "kovetkezo": {
+        "name": "Következő szállítás"
+      },
+      "vegyes": {
+        "name": "Vegyes"
+      },
+      "szelektiv": {
+        "name": "Szelektív"
+      },
+      "zold": {
+        "name": "Zöldhulladék"
+      },
+      "fenyofa": {
+        "name": "Fenyőfa"
+      },
+      "papir": {
+        "name": "Papír"
+      },
+      "muanyag": {
+        "name": "Műanyag"
+      },
+      "uveg": {
+        "name": "Üveg"
+      },
+      "konyhai": {
+        "name": "Konyhai hulladék"
+      },
+      "lom": {
+        "name": "Lomtalanítás"
+      },
+      "bio": {
+        "name": "Biohulladék"
+      }
+    },
+    "binary_sensor": {
+      "ki_kell_tenni": {
+        "name": "Ki kell tenni",
+        "state": {
+          "on": "Igen",
+          "off": "Nem"
+        }
+      }
+    },
+    "calendar": {
+      "naptar": {
+        "name": "Naptár"
+      }
+    }
+  },
+  "issues": {
+    "lejar_pdf": {
+      "title": "{name}: jön az új év, kell az új hulladéknaptár",
+      "description": "A beolvasott naptár két héten belül véget ér. Töltsd le a szolgáltatódtól az újat, és olvasd be: **Beállítások → Eszközök és szolgáltatások → Hulladéknaptár → fogaskerék → Új évi naptár beolvasása PDF-ből**."
+    },
+    "lejar_online": {
+      "title": "{name}: még nincs kint az új hulladéknaptár",
+      "description": "A szolgáltató még nem tette közzé a következő időszak naptárát. Naponta megnézem, és amint megjelenik, ez az üzenet magától eltűnik."
+    },
+    "hely_online": {
+      "title": "{name}: ez a cím már nincs a naptárban",
+      "description": "A szolgáltató megváltoztatta az utcalistát vagy a körzeteket. Töröld ezt a bejegyzést, és vedd fel újra a címedet, különben rossz napokat mutathat."
+    }
+  },
+  "services": {
+    "kitettem": {
+      "name": "Kitettem",
+      "description": "Megjegyzi, hogy a következő szállításra már kint a kuka, így nem küld emlékeztetőt.",
+      "fields": {
+        "kint": {
+          "name": "Kint van",
+          "description": "Kikapcsolva visszavonja."
+        },
+        "azonosito": {
+          "name": "Melyik naptár",
+          "description": "Üresen hagyva mindegyik."
+        }
+      }
+    }
+  }
+}
