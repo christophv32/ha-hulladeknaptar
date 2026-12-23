@@ -34,7 +34,7 @@ class HulladeknaptarCard extends HTMLElement {
         { name: "entity", selector: { entity: { filter: { integration: PLATFORM, domain: "sensor" } } } },
         { type: "grid", name: "", schema: [
           { name: "title", selector: { text: {} } },
-          { name: "design", selector: { select: { mode: "dropdown", options: [{ value: "szines", label: "Színes" }, { value: "tema", label: "A felület témája szerint" }] } } }] },
+          { name: "design", selector: { select: { mode: "dropdown", options: [{ value: "szines", label: "Színes" }, { value: "minimal", label: "Minimalista" }, { value: "tema", label: "A felület témája szerint" }] } } }] },
         { type: "grid", name: "", schema: [
           { name: "list", default: true, selector: { boolean: {} } }, { name: "calendar", selector: { boolean: {} } }, { name: "button", default: true, selector: { boolean: {} } }] },
       ],
@@ -46,7 +46,7 @@ class HulladeknaptarCard extends HTMLElement {
     this._config = { list: true, calendar: false, button: true, design: "szines", ...config };
     this._key = ""; if (this._hass) this.hass = this._hass;
   }
-  getCardSize() { return this._config?.calendar ? 8 : 4; }
+  getCardSize() { return (this._config?.calendar ? 5 : 0) + (this._config?.design === "minimal" ? 2 : 4); }
   connectedCallback() { this._timer = setInterval(() => { if (this._hass) this.hass = this._hass; }, 60000); }
   disconnectedCallback() { clearInterval(this._timer); }
 
@@ -71,7 +71,15 @@ class HulladeknaptarCard extends HTMLElement {
     const names = next ? next.tipusok.map((k, i) => (i ? KIND[k][0].toLowerCase() : KIND[k][0])).join(", ").replace(/, ([^,]*)$/, " és $1") : "";
     const seen = new Set(), rows = [];
     days.forEach((d) => d.tipusok.forEach((k) => { if (!seen.has(k)) { seen.add(k); rows.push([k, d.nap]); } }));
-    root.innerHTML = `<style>${CSS}</style><ha-card class="${esc(c.design)}">
+    if (c.design === "minimal") root.innerHTML = `<style>${CSS}</style><ha-card class="minimal">
+      <div class="line"><div class="mi">${(next?.tipusok || ["vegyes"]).slice(0, 3).map((k) => `<ha-icon style="color:color-mix(in srgb,${KIND[k][1]} 78%,var(--primary-text-color))" icon="${KIND[k][2]}"></ha-icon>`).join("")}</div>
+        <div class="txt">${c.title ? `<div class="t">${esc(c.title)}</div>` : ""}
+          <div class="mb">${!state ? "Nincs beállítva a hulladéknaptár" : !next ? "Nincs ismert szállítási nap" : esc(names)}</div>
+          ${next ? `<div class="ms"><b class="${n <= 1 && !a.kint ? "near" : ""}">${n === 0 ? "Ma" : n === 1 ? "Holnap" : `${n} nap múlva`}</b> · ${SHORT[date.getMonth()]} ${date.getDate()}., ${DAYS[date.getDay()]}</div>` : ""}</div>
+        ${next && c.button && n <= 1 ? `<button class="out ${a.kint ? "on" : ""}" title="${a.kint ? "Már kint van" : "Kitettem"}" aria-label="${a.kint ? "Már kint van" : "Kitettem"}"><ha-icon icon="mdi:check"></ha-icon></button>` : ""}</div>
+      ${c.list && rows.some(([, d]) => d !== next.nap) ? `<div class="later">${rows.filter(([, d]) => d !== next.nap).map(([k, d]) => `<span title="${when(away(d))}"><i style="background:${KIND[k][1]}"></i>${KIND[k][0]} <em>${SHORT[at(d).getMonth()]} ${at(d).getDate()}.</em></span>`).join("")}</div>` : ""}
+      ${c.calendar && state ? this._calendar(a.naptar || []) : ""}</ha-card>`;
+    else root.innerHTML = `<style>${CSS}</style><ha-card class="${esc(c.design)}">
       <div class="hero ${n <= 1 && !a.kint ? "soon" : ""} ${dark(main) ? "yellow" : ""}" style="--h:${color}"><div class="txt"><div class="t">${esc(title)}</div>
         ${!state ? `<div class="big">Nincs beállítva a hulladéknaptár</div>` : !next ? `<div class="big">Nincs ismert szállítási nap</div>`
       : `<div class="big">${n === 0 ? "Ma" : n === 1 ? "Holnap" : `${n} nap múlva`}</div><div class="s"><b>${esc(names)}</b></div>
@@ -130,6 +138,12 @@ ha-card{overflow:hidden;container-type:inline-size}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.grid em{font-style:normal;font-size:11.5px;color:var(--secondary-text-color);padding:2px 0}
 .c{min-height:36px;border-radius:9px;padding-top:5px;font-size:13px;color:var(--primary-text-color);box-sizing:border-box}.c:has(i){background:var(--secondary-background-color);font-weight:700}.c.past{opacity:.4}.c.today{box-shadow:inset 0 0 0 2px var(--primary-color)}
 .c div{display:flex;justify-content:center;gap:3px;margin-top:3px}.c i{width:9px;height:9px;border-radius:50%}
+.line{display:flex;align-items:center;gap:14px;padding:14px 16px;color:var(--primary-text-color)}.mi{display:flex;gap:4px;--mdc-icon-size:26px}
+.mb{font-size:16px;font-weight:600;line-height:1.3}.ms{font-size:13.5px;color:var(--secondary-text-color);margin-top:1px}.ms b{font-weight:600}.ms .near{color:#e8890c}
+.minimal .t{color:var(--secondary-text-color);opacity:1}
+.minimal .out{flex:none;margin:0;width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;background:none;border:1.5px solid var(--divider-color);color:var(--secondary-text-color)}
+.minimal .out.on{background:#43a047;border-color:#43a047;color:#fff}
+.later{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 16px 14px;font-size:13px;color:var(--primary-text-color)}.later i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.later em{font-style:normal;color:var(--secondary-text-color)}
 @container (max-width:340px){.big{font-size:26px}.bin{width:58px}.bin ha-icon{--mdc-icon-size:22px}}
 `;
 
