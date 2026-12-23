@@ -1,0 +1,305 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Where should the calendar come from?",
+        "menu_options": {
+          "online": "I choose my town from a list",
+          "pdf": "Not on the list: read it from a PDF",
+          "kezi": "I enter the days by hand"
+        }
+      },
+      "utca": {
+        "title": "{hol}",
+        "description": "The days are different in each street here. Start typing the name of your street.",
+        "data": {
+          "utca": "Street"
+        }
+      },
+      "korzet": {
+        "title": "{hol}",
+        "description": "The street belongs to more than one district. If you do not know yours, the provider can tell: 06 1 776 7777.",
+        "data": {
+          "korzet": "District"
+        }
+      },
+      "pdf": {
+        "title": "Calendar from a PDF",
+        "description": "Download the waste calendar of your town from the site of your provider, and select it here. Calendars that list many streets cannot be read.",
+        "data": {
+          "nev": "Town (this will be the name)",
+          "fajl": "PDF"
+        }
+      },
+      "pdf_ellenorzes": {
+        "title": "Is this right?",
+        "description": "This is what I have read from the calendar of {ev}:\n\n{lista}\n\n**Compare it with the PDF.** If something is wrong, close this window and add the days by hand. What is missing can be added later in the settings."
+      },
+      "kezi": {
+        "title": "Calendar by hand",
+        "data": {
+          "nev": "Name"
+        },
+        "data_description": {
+          "nev": "For example the name of the town or the summer house."
+        }
+      },
+      "szabaly": {
+        "title": "When is it collected?",
+        "data": {
+          "tipus": "What is collected?",
+          "elso": "A day when it is collected",
+          "gyakorisag": "How often?",
+          "utolso": "Until (optional)",
+          "meg_egy": "Add another one"
+        },
+        "data_description": {
+          "elso": "The first, or any other collection day. The rest is counted from it.",
+          "utolso": "For example the end of November for garden waste."
+        },
+        "description": "If it is collected twice a week, add it twice, with the two days. Added so far: {darab}"
+      },
+      "emlekezteto": {
+        "title": "Reminder",
+        "description": "Tells you the evening before what will be collected. With an empty list nothing is sent, but you can still build your own automation.",
+        "data": {
+          "emlekezteto_ido": "When to remind you the day before?",
+          "emlekezteto_kinek": "Who to notify?"
+        },
+        "data_description": {
+          "emlekezteto_kinek": "For a phone choose the one that begins with mobile_app. The notification also has a \"done\" button."
+        }
+      },
+      "online": {
+        "title": "Where do you live?",
+        "description": "There are {darab} towns. Start typing the name of yours.",
+        "data": {
+          "telepules": "Town"
+        }
+      },
+      "kerulet": {
+        "title": "{hol}",
+        "data": {
+          "kerulet": "District and postcode"
+        }
+      },
+      "hazszam": {
+        "title": "{hol}",
+        "data": {
+          "hazszam": "House number"
+        }
+      },
+      "ellenorzes": {
+        "title": "Is this right?",
+        "description": "This is what I have read from the calendar of {ev}:\n\n{lista}\n\n**[Compare it with the original]({link}).** If something is wrong, close this window and add the days by hand. What is missing can be added later in the settings."
+      },
+      "utcankent": {
+        "title": "{telepules}: the days depend on the street",
+        "description": "This calendar cannot be read by itself, the days are probably different in each street or district. [Here is the original]({link}), you can add your days by hand.",
+        "menu_options": {
+          "pdf": "Read it from a PDF",
+          "kezi": "I enter the days by hand",
+          "online": "Choose another town"
+        }
+      },
+      "nincs_naptar": {
+        "title": "{telepules}: no calendar now",
+        "description": "There is no calendar for this town on the site of the provider now. [Have a look here]({link}).",
+        "menu_options": {
+          "pdf": "Read it from a PDF",
+          "kezi": "I enter the days by hand",
+          "online": "Choose another town"
+        }
+      },
+      "nem_elerheto": {
+        "title": "The site of the provider is not available",
+        "description": "Try again later, or choose something else. [Site of the provider]({link})",
+        "menu_options": {
+          "pdf": "Read it from a PDF",
+          "kezi": "I enter the days by hand",
+          "online": "Choose another town"
+        }
+      }
+    },
+    "error": {
+      "nem_naptar": "The days could not be read from this file. Add them by hand, and please send the link of the PDF in an issue.",
+      "nincs_a_listan": "This is not on the list. Start typing, and choose one of the suggestions."
+    },
+    "abort": {
+      "already_configured": "This address has already been added."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "menu_options": {
+          "pdf": "Read the calendar of the new year from a PDF",
+          "emlekezteto": "Reminder",
+          "szabaly": "Add a collection day",
+          "athelyezes": "Move a day (because of a holiday)",
+          "torles": "Delete days that you have added"
+        }
+      },
+      "emlekezteto": {
+        "title": "Reminder",
+        "description": "Tells you the evening before what will be collected. With an empty list nothing is sent, but you can still build your own automation.",
+        "data": {
+          "emlekezteto_ido": "When to remind you the day before?",
+          "emlekezteto_kinek": "Who to notify?"
+        },
+        "data_description": {
+          "emlekezteto_kinek": "For a phone choose the one that begins with mobile_app. The notification also has a \"done\" button."
+        }
+      },
+      "szabaly": {
+        "title": "When is it collected?",
+        "data": {
+          "tipus": "What is collected?",
+          "elso": "A day when it is collected",
+          "gyakorisag": "How often?",
+          "utolso": "Until (optional)"
+        },
+        "data_description": {
+          "elso": "The first, or any other collection day. The rest is counted from it.",
+          "utolso": "For example the end of November for garden waste."
+        },
+        "description": "Added to the days that are there already. For bulky waste choose \"once\"."
+      },
+      "pdf": {
+        "title": "Calendar of the new year",
+        "description": "Download the waste calendar of your town from the site of your provider, and select it here. Calendars that list many streets cannot be read.",
+        "data": {
+          "fajl": "PDF"
+        }
+      },
+      "pdf_ellenorzes": {
+        "title": "Is this right?",
+        "description": "This is what I have read from the calendar of {ev}:\n\n{lista}\n\n**Compare it with the PDF.** If something is wrong, close this window and add the days by hand. What is missing can be added later in the settings."
+      },
+      "athelyezes": {
+        "title": "Move a day",
+        "description": "If you leave the new day empty, nothing is collected on the old one.",
+        "data": {
+          "regi": "Original day",
+          "uj": "New day"
+        }
+      },
+      "torles": {
+        "title": "Delete days that you have added",
+        "data": {
+          "torlendo": "What to delete?"
+        }
+      }
+    },
+    "error": {
+      "nem_naptar": "The days could not be read from this file. Add them by hand, and please send the link of the PDF in an issue."
+    }
+  },
+  "selector": {
+    "tipus": {
+      "options": {
+        "vegyes": "Mixed waste",
+        "szelektiv": "Recycling",
+        "zold": "Garden waste",
+        "fenyofa": "Christmas tree",
+        "papir": "Paper",
+        "muanyag": "Plastic",
+        "uveg": "Glass",
+        "konyhai": "Food waste",
+        "lom": "Bulky waste",
+        "bio": "Organic waste"
+      }
+    },
+    "gyakorisag": {
+      "options": {
+        "heti": "Every week",
+        "ketheti": "Every two weeks",
+        "haromheti": "Every three weeks",
+        "negyheti": "Every four weeks",
+        "egyszer": "Once"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "kovetkezo": {
+        "name": "Next collection"
+      },
+      "vegyes": {
+        "name": "Mixed waste"
+      },
+      "szelektiv": {
+        "name": "Recycling"
+      },
+      "zold": {
+        "name": "Garden waste"
+      },
+      "fenyofa": {
+        "name": "Christmas tree"
+      },
+      "papir": {
+        "name": "Paper"
+      },
+      "muanyag": {
+        "name": "Plastic"
+      },
+      "uveg": {
+        "name": "Glass"
+      },
+      "konyhai": {
+        "name": "Food waste"
+      },
+      "lom": {
+        "name": "Bulky waste"
+      },
+      "bio": {
+        "name": "Organic waste"
+      }
+    },
+    "binary_sensor": {
+      "ki_kell_tenni": {
+        "name": "Put out the bins",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      }
+    },
+    "calendar": {
+      "naptar": {
+        "name": "Calendar"
+      }
+    }
+  },
+  "issues": {
+    "lejar_pdf": {
+      "title": "{name}: the waste calendar of the new year is needed",
+      "description": "The calendar ends within two weeks. Download the new one from your provider, and read it: **Settings → Devices & services → Hulladéknaptár → gear → Read the calendar of the new year from a PDF**."
+    },
+    "lejar_online": {
+      "title": "{name}: the new waste calendar is not out yet",
+      "description": "The provider has not published the calendar of the next period yet. It is checked every day, and this message disappears when it is out."
+    },
+    "hely_online": {
+      "title": "{name}: this address is not in the calendar any more",
+      "description": "The provider has changed the list of streets or the districts. Delete this entry and add your address again, otherwise the days may be wrong."
+    }
+  },
+  "services": {
+    "kitettem": {
+      "name": "The bins are out",
+      "description": "Remembers that the bins are out for the next collection, so there is no reminder.",
+      "fields": {
+        "kint": {
+          "name": "Out",
+          "description": "Switched off it takes it back."
+        },
+        "azonosito": {
+          "name": "Which calendar",
+          "description": "All of them if empty."
+        }
+      }
+    }
+  }
+}

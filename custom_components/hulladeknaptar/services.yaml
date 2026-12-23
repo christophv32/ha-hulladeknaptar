@@ -1,0 +1,10 @@
+kitettem:
+  fields:
+    kint:
+      default: true
+      selector:
+        boolean:
+    azonosito:
+      selector:
+        config_entry:
+          integration: hulladeknaptar

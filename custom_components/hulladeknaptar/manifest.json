@@ -1,0 +1,13 @@
+{
+  "domain": "hulladeknaptar",
+  "name": "Hulladéknaptár",
+  "codeowners": ["@christophv32"],
+  "config_flow": true,
+  "dependencies": ["file_upload", "frontend", "http"],
+  "documentation": "https://github.com/christophv32/ha-hulladeknaptar",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/christophv32/ha-hulladeknaptar/issues",
+  "requirements": ["pypdf>=5.0.0"],
+  "version": "0.1.0"
+}
