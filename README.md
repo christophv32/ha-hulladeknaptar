@@ -87,11 +87,15 @@ Irányítópult → szerkesztés → **Kártya hozzáadása → Hulladéknaptár
 
 > **Nem látod a kártyát?** Előbb az integrációt kell hozzáadni a **Beállítások → Eszközök és szolgáltatások** alatt, a HACS csak letölti. Utána frissítsd az oldalt, telefonon zárd be és nyisd meg az alkalmazást. A kártya magától bekerül a **Beállítások → Irányítópultok → ⋮ → Erőforrások** közé. Ha az erőforrásaidat YAML-ban vezeted, neked kell felvenned: `/hulladeknaptar/hulladeknaptar-card.js`, típusa `module`.
 
+Van egy visszafogott, **minimalista** kinézete is: a kártya szerkesztőjében a **Megjelenés** alatt választhatod ki.
+
+<img src="images/minimal.png" alt="A minimalista kártya: egy sorban a holnapi szállítás, alatta a többi típus" width="380">
+
 ```yaml
 type: custom:hulladeknaptar-card
 entity: sensor.mintavaros_alma_utca_kovetkezo_szallitas   # csak ha több címed van
 title: ""              # üresen a település és az utca
-design: szines         # szines | tema (a felületed színei)
+design: szines         # szines | minimal | tema (a felületed színei)
 list: true             # a következő napok típusonként
 calendar: false        # havi naptár
 button: true           # „Kitettem” gomb
